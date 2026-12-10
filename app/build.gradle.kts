@@ -19,27 +19,27 @@ room {
 }
 
 android {
-    namespace = "com.prism.music"
+    namespace = "com.qorvode.meliqo"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.prism.music"
+        applicationId = "com.qorvode.meliqo"
         minSdk = 26
         targetSdk = 36
-        versionCode = 71
-        versionName = "1.8.9"
+        versionCode = 1
+        versionName = "1.0.0"
         vectorDrawables { useSupportLibrary = true }
-        // The name under the launcher icon; a side-by-side build (below) is called "Prism Dev" so it can't be mistaken for Prism.
+        // The name under the launcher icon; a side-by-side build (below) is called "Meliqo Dev" so it can't be mistaken for Meliqo.
         manifestPlaceholders["appLabel"] = "@string/app_name"
         // Only the side-by-side test copy can be profiled from adb (simpleperf / Perfetto), for chasing jank (1.7.4).
         manifestPlaceholders["profileable"] = "false"
-        // In-app tests (app/src/androidTest, 1.7.9): Prism on a fixed offline setup, YouTube and lyrics answered from
-        // recordings (PrismTestRunner), each test in a fresh app with its data cleared (the orchestrator).
-        testInstrumentationRunner = "com.prism.music.PrismTestRunner"
+        // In-app tests (app/src/androidTest, 1.7.9): Meliqo on a fixed offline setup, YouTube and lyrics answered from
+        // recordings (MeliqoTestRunner), each test in a fresh app with its data cleared (the orchestrator).
+        testInstrumentationRunner = "com.qorvode.meliqo.MeliqoTestRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
-        // Tests that need the real internet (@Live) only run when asked for. Prism TV's (@TvTest, 1.8.0) are left out by
-        // PrismTestRunner unless a run asks for them (a second name here only works without the orchestrator).
-        testInstrumentationRunnerArguments["notAnnotation"] = "com.prism.music.Live"
+        // Tests that need the real internet (@Live) only run when asked for. Meliqo TV's (@TvTest, 1.8.0) are left out by
+        // MeliqoTestRunner unless a run asks for them (a second name here only works without the orchestrator).
+        testInstrumentationRunnerArguments["notAnnotation"] = "com.qorvode.meliqo.Live"
         // Optional: `lastfm.apiKey=…` in local.properties lets genre detection ask Last.fm too.
         val localProps = Properties().apply {
             rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
@@ -69,33 +69,33 @@ android {
             // en-XA (stretched, accented English) and ar-XB (mirrored, right to left) in the phone's language list: text
             // that gets cut off, or a layout that doesn't turn around, shows up before any translation does.
             isPseudoLocalesEnabled = true
-            // `-PsideBySide`: a debug Prism that installs next to the real one (for trying changes on your own phone), as
-            // "Prism Dev". `-PsideBySide=name` installs as com.prism.music.name instead of .dev, beside an older dev copy.
+            // `-PsideBySide`: a debug Meliqo that installs next to the real one (for trying changes on your own phone), as
+            // "Meliqo Dev". `-PsideBySide=name` installs as com.qorvode.meliqo.name instead of .dev, beside an older dev copy.
             if (project.hasProperty("sideBySide")) {
                 applicationIdSuffix = "." + (project.property("sideBySide") as String).ifBlank { "dev" }
-                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Prism Dev"
+                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Meliqo Dev"
             }
-            // `-PsingBench`: not debuggable, so Sing's speed test (SingSpeedTest) times Prism's own code as a release
+            // `-PsingBench`: not debuggable, so Sing's speed test (SingSpeedTest) times Meliqo's own code as a release
             // runs it (a debuggable app's Kotlin ran Sing's transforms several times slower on the A16).
             if (project.hasProperty("singBench")) isDebuggable = false
         }
         release {
             // Kept unminified: NewPipeExtractor + Rhino rely on reflection.
             isMinifyEnabled = false
-            // `-Pr8` (1.7.4 trial, not for releases yet): R8 optimizes Prism's, Compose's and Kotlin's own code and keeps
+            // `-Pr8` (1.7.4 trial, not for releases yet): R8 optimizes Meliqo's, Compose's and Kotlin's own code and keeps
             // every other library whole (r8-trial.pro), for measuring what it does to jank.
             if (project.hasProperty("r8")) {
                 isMinifyEnabled = true
                 proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "r8-trial.pro")
             }
             signingConfig = signingConfigs.getByName(if (useReleaseKey) "release" else "debug")
-            // `-PsideBySide` on a release build: the same "Prism Dev" test copy, but optimised like a release (debug
-            // builds run Prism's own audio code slower, which matters when chasing stutters). Always the debug key, so
-            // it can't be mistaken for (or installed over) the real Prism.
+            // `-PsideBySide` on a release build: the same "Meliqo Dev" test copy, but optimised like a release (debug
+            // builds run Meliqo's own audio code slower, which matters when chasing stutters). Always the debug key, so
+            // it can't be mistaken for (or installed over) the real Meliqo.
             if (project.hasProperty("sideBySide")) {
                 applicationIdSuffix = "." + (project.property("sideBySide") as String).ifBlank { "dev" }
-                // `-PsideByLabel="Prism Premium"`: a second test copy that reads differently on the home screen.
-                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Prism Dev"
+                // `-PsideByLabel="Meliqo Premium"`: a second test copy that reads differently on the home screen.
+                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Meliqo Dev"
                 manifestPlaceholders["profileable"] = "true"
                 signingConfig = signingConfigs.getByName("debug")
             }
@@ -113,12 +113,12 @@ android {
         buildConfig = true
     }
 
-    // Android 13+ lists Prism's languages (each values-xx folder) in the phone's own per-app language setting: since
+    // Android 13+ lists Meliqo's languages (each values-xx folder) in the phone's own per-app language setting: since
     // 1.8.0 that list (xml/locales_config) comes from splitTranslations, as the build's own generator only reads src/.
     androidResources {
-        // Only Prism's own languages (1.8.0, #268): the libraries bring their few words in ~85, and every one of them
-        // costs ~19 KB of resources.arsc (which Android needs stored uncompressed) even where Prism shows English.
-        // A region is only kept when named (the libraries' own regional words for Prism's languages too).
+        // Only Meliqo's own languages (1.8.0, #268): the libraries bring their few words in ~85, and every one of them
+        // costs ~19 KB of resources.arsc (which Android needs stored uncompressed) even where Meliqo shows English.
+        // A region is only kept when named (the libraries' own regional words for Meliqo's languages too).
         localeFilters += listOf(
             "en", "en-rGB", "en-rAU", "en-rCA", "en-rIN", "es", "es-rUS", "pt", "pt-rBR", "pt-rPT", "fr", "fr-rCA", "de",
             "it", "nl", "sv", "pl", "cs", "ro", "hu", "el", "ru", "uk", "tr", "ar", "fa", "iw", "hi", "bn", "ur", "in",
@@ -232,7 +232,7 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     // Window size and fold posture (tablets, foldables, landscape): Apache-2.0, brings androidx.window.
     implementation("androidx.compose.material3.adaptive:adaptive:1.3.0")
-    // Prism TV (1.8.0): Compose for TV's focus styling (cards that lift when focused, the side navigation), Google,
+    // Meliqo TV (1.8.0): Compose for TV's focus styling (cards that lift when focused, the side navigation), Google,
     // Apache-2.0. Only the TV screens (ui/tv) use it.
     implementation("androidx.tv:tv-material:1.1.0")
 
@@ -245,7 +245,7 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.12.0")
     implementation("androidx.palette:palette-ktx:1.0.0")
     // Hands the APK's baseline profile (src/main/generated/baselineProfiles, written by :baselineprofile) to Android, so
-    // Prism's busiest code is compiled ahead instead of interpreted after an install or update (1.7.4). Apache-2.0.
+    // Meliqo's busiest code is compiled ahead instead of interpreted after an install or update (1.7.4). Apache-2.0.
     implementation("androidx.profileinstaller:profileinstaller:1.4.1")
     baselineProfile(project(":baselineprofile"))
 
@@ -489,13 +489,13 @@ object IconGeometry {
 }
 
 /**
- * Prism's icons are drawn as SVG files in design/icons (see its README). This turns them into
- * `PrismIconData` (generated Kotlin: each icon's path data and how it's drawn), which `PrismIcons` builds from, so the
+ * Meliqo's icons are drawn as SVG files in design/icons (see its README). This turns them into
+ * `MeliqoIconData` (generated Kotlin: each icon's path data and how it's drawn), which `MeliqoIcons` builds from, so the
  * app can't drift from the drawings. It reads the small part of SVG the drawings use: path, circle and rect (with rx),
  * class "f" (filled) or "o" (outline that the selected twin fills), stroke-width, and on the root data-filled
  * ("tint" or "solid": the icon has a selected twin, NameFilled) and data-mirror ("true": flipped right to left).
  */
-abstract class GeneratePrismIcons : DefaultTask() {
+abstract class GenerateMeliqoIcons : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val drawings: DirectoryProperty
@@ -531,7 +531,7 @@ abstract class GeneratePrismIcons : DefaultTask() {
         val (mirror, twin, parts) = spec
         val sb = StringBuilder()
         sb.append("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n")
-        sb.append("<!-- ${dr.note}. Generated from design/icons/${dr.icon}.svg by app/build.gradle.kts (GeneratePrismIcons). -->\n")
+        sb.append("<!-- ${dr.note}. Generated from design/icons/${dr.icon}.svg by app/build.gradle.kts (GenerateMeliqoIcons). -->\n")
         sb.append("<vector xmlns:android=\"http://schemas.android.com/apk/res/android\"\n")
         sb.append("    android:width=\"24dp\" android:height=\"24dp\" android:viewportWidth=\"24\" android:viewportHeight=\"24\"")
         sb.append(if (mirror) "\n    android:autoMirrored=\"true\">\n" else ">\n")
@@ -569,9 +569,9 @@ abstract class GeneratePrismIcons : DefaultTask() {
         val parser = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder()
         val generated = HashMap<String, Triple<Boolean, Int, List<GenPart>>>()
         val out = StringBuilder()
-        out.append("// Generated from design/icons/*.svg by app/build.gradle.kts (GeneratePrismIcons). Edit the drawings, not this.\n")
-        out.append("package com.prism.music.ui.theme\n\n")
-        out.append("internal object PrismIconData {\n")
+        out.append("// Generated from design/icons/*.svg by app/build.gradle.kts (GenerateMeliqoIcons). Edit the drawings, not this.\n")
+        out.append("package com.qorvode.meliqo.ui.theme\n\n")
+        out.append("internal object MeliqoIconData {\n")
         out.append("    /** [kind]: 0 a line, 1 filled, 2 a line the selected twin fills. [width] in grid units (24 a side). */\n")
         out.append("    class Part(val d: String, val kind: Int, val width: Float)\n")
         out.append("    /**\n")
@@ -636,8 +636,8 @@ abstract class GeneratePrismIcons : DefaultTask() {
             out.append("        ), \"$dots\", \"$dotsFilled\")\n")
         }
         out.append("        else -> error(\"No drawing for icon \$name in design/icons\")\n    }\n}\n")
-        val dir = outputDir.get().asFile.resolve("com/prism/music/ui/theme").apply { mkdirs() }
-        dir.resolve("PrismIconData.kt").writeText(out.toString())
+        val dir = outputDir.get().asFile.resolve("com/qorvode/meliqo/ui/theme").apply { mkdirs() }
+        dir.resolve("MeliqoIconData.kt").writeText(out.toString())
 
         val res = resDir.get().asFile.resolve("drawable").apply { deleteRecursively(); mkdirs() }
         for ((file, dr) in drawables) {
@@ -647,15 +647,15 @@ abstract class GeneratePrismIcons : DefaultTask() {
     }
 }
 
-val generatePrismIcons = tasks.register<GeneratePrismIcons>("generatePrismIcons") {
+val generateMeliqoIcons = tasks.register<GenerateMeliqoIcons>("generateMeliqoIcons") {
     drawings.set(rootProject.layout.projectDirectory.dir("design/icons"))
-    outputDir.set(layout.buildDirectory.dir("generated/prismIcons/kotlin"))
-    resDir.set(layout.buildDirectory.dir("generated/prismIcons/res"))
+    outputDir.set(layout.buildDirectory.dir("generated/meliqoIcons/kotlin"))
+    resDir.set(layout.buildDirectory.dir("generated/meliqoIcons/res"))
 }
 androidComponents {
     onVariants { variant ->
-        variant.sources.kotlin?.addGeneratedSourceDirectory(generatePrismIcons, GeneratePrismIcons::outputDir)
-        variant.sources.res?.addGeneratedSourceDirectory(generatePrismIcons, GeneratePrismIcons::resDir)
+        variant.sources.kotlin?.addGeneratedSourceDirectory(generateMeliqoIcons, GenerateMeliqoIcons::outputDir)
+        variant.sources.res?.addGeneratedSourceDirectory(generateMeliqoIcons, GenerateMeliqoIcons::resDir)
     }
 }
 
@@ -664,7 +664,7 @@ androidComponents {
  * it took 1.7.9's APK from 23 to 33 MB. So res/ goes to the build through this copy, in which each values-xx/strings.xml
  * keeps only what Android reads itself (the manifest's and widgets' labels, [kept]) and the plurals; every other string
  * goes into the compressed assets/i18n/<folder> (the strings' XML text in names' order, NUL between them, U+0001 for one
- * not translated yet), which Strings.kt reads. Each language's resources say which table is theirs (prism_i18n_table),
+ * not translated yet), which Strings.kt reads. Each language's resources say which table is theirs (meliqo_i18n_table),
  * so Android still picks the language, exactly as it picks a values-xx folder. The files in src/main/res stay as they
  * are (TranslationsTest, corrections as pull requests).
  */
@@ -698,7 +698,7 @@ abstract class SplitTranslations : DefaultTask() {
         File(outRes, "values").mkdirs()
         File(outRes, "values/i18n_table.xml").writeText(
             "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n" +
-                "    <string name=\"prism_i18n_table\" translatable=\"false\"></string>\n</resources>\n",
+                "    <string name=\"meliqo_i18n_table\" translatable=\"false\"></string>\n</resources>\n",
         )
 
         // The phone's per-app language list (Android 13+): English (resources.properties says which) and every values-xx.
@@ -726,7 +726,7 @@ abstract class SplitTranslations : DefaultTask() {
             outAssets.resolve(qualifier).writeText(names.joinToString("\u0000") { texts[it] ?: "\u0001" })
             elements(doc, "string").filter { it.getAttribute("name") !in keep }.forEach { it.parentNode.removeChild(it) }
             doc.documentElement.appendChild(doc.createElement("string").apply {
-                setAttribute("name", "prism_i18n_table")
+                setAttribute("name", "meliqo_i18n_table")
                 textContent = qualifier
             })
             File(outRes, rel).apply { parentFile.mkdirs() }.outputStream().use {
@@ -763,8 +763,8 @@ tasks.withType<Test>().configureEach {
     // dead proxy, which shows any test that reaches the network without the mark.
     useJUnit {
         when {
-            project.hasProperty("liveOnly") -> includeCategories("com.prism.music.LiveNetwork")
-            !project.hasProperty("live") -> excludeCategories("com.prism.music.LiveNetwork")
+            project.hasProperty("liveOnly") -> includeCategories("com.qorvode.meliqo.LiveNetwork")
+            !project.hasProperty("live") -> excludeCategories("com.qorvode.meliqo.LiveNetwork")
         }
     }
     if (project.hasProperty("noNetwork")) {

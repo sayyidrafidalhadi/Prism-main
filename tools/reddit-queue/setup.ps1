@@ -4,7 +4,7 @@
 #   powershell -ExecutionPolicy Bypass -File tools\reddit-queue\setup.ps1
 #
 # It asks for the app's client id and secret, opens Reddit's own "Allow" page in your browser, and keeps the answer
-# in %USERPROFILE%\.prism-reddit, encrypted for your Windows account. Your Reddit password is never asked for or
+# in %USERPROFILE%\.meliqo-reddit, encrypted for your Windows account. Your Reddit password is never asked for or
 # stored. Nothing is posted.
 . "$PSScriptRoot\lib.ps1"
 
@@ -15,7 +15,7 @@ $scope = 'identity submit read'
 $clientId = (Read-Host 'Client id (the short line under the app name)').Trim()
 $secretSec = Read-Host 'Secret (stays hidden as you paste)' -AsSecureString
 $user = (Read-Host 'Your Reddit username, without u/').Trim()
-$ua = "windows:prism-reply-queue:v1.0 (by /u/$user)"
+$ua = "windows:meliqo-reply-queue:v1.0 (by /u/$user)"
 
 # Reddit's own page asks you to allow the app; the answer comes back to this PC only.
 $state = [guid]::NewGuid().ToString('N')

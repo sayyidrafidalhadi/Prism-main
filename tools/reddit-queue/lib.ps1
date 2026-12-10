@@ -4,11 +4,11 @@
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $script:Utf8 = New-Object Text.UTF8Encoding($false)
-$script:Subreddit = 'PrismMusicApp'
+$script:Subreddit = 'MeliqoMusicApp'
 
 # Everything private (keys, the queue) lives outside the repository.
 function Get-QueueHome {
-    $d = if ($env:PRISM_REDDIT_HOME) { $env:PRISM_REDDIT_HOME } else { Join-Path $env:USERPROFILE '.prism-reddit' }
+    $d = if ($env:MELIQO_REDDIT_HOME) { $env:MELIQO_REDDIT_HOME } else { Join-Path $env:USERPROFILE '.meliqo-reddit' }
     New-Item -ItemType Directory -Force $d | Out-Null
     $d
 }

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Yigder
-# Reads the newest posts and comments of r/PrismMusicApp into inbox.json, so replies can be drafted.
+# Reads the newest posts and comments of r/MeliqoMusicApp into inbox.json, so replies can be drafted.
 # Reads only: it posts, votes and messages nothing. Two requests per run.
 #   powershell -ExecutionPolicy Bypass -File tools\reddit-queue\fetch.ps1
 . "$PSScriptRoot\lib.ps1"
