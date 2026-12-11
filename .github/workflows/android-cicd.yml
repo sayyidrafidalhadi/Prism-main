@@ -51,20 +51,27 @@ jobs:
 
           echo "Using sdkmanager: $SDKMANAGER"
           set +o pipefail
-          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
           set -o pipefail
 
-          "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "build-tools;35.0.0"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-36" "build-tools;35.0.0" "cmdline-tools;latest"
 
           # This project uses compileSdk 37 (app/build.gradle.kts).
-          # Install it when available; otherwise fall back to API 36 for CI builds.
-          if "$SDKMANAGER" --install "platforms;android-37"; then
+          # Try default and preview channels because API 37 may not be in the stable channel on runners.
+          if "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platforms;android-37"; then
             echo "Installed platforms;android-37"
+          elif "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --channel=3 --install "platforms;android-37"; then
+            echo "Installed platforms;android-37 (channel 3)"
+          elif "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --channel=2 --install "platforms;android-37"; then
+            echo "Installed platforms;android-37 (channel 2)"
+          elif "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --channel=1 --install "platforms;android-37"; then
+            echo "Installed platforms;android-37 (channel 1)"
           else
-            echo "WARNING: platforms;android-37 not available on this runner."
-            echo "Falling back to compileSdk 36 for this CI build (app/build.gradle.kts is not committed with this change)."
-            sed -i 's/compileSdk = 37/compileSdk = 36/' app/build.gradle.kts
-            grep -n "compileSdk" app/build.gradle.kts | head -n 1
+            echo "ERROR: platforms;android-37 is required by compileSdk 37 but could not be installed."
+            echo "Available Android platform packages:"
+            "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list | grep "platforms;android-" | tail -n 40 || true
+            echo "If API 37 is unavailable on GitHub runners, update compileSdk/dependencies to an available SDK."
+            exit 1
           fi
 
       - name: Make Gradle wrapper executable
