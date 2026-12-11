@@ -6,7 +6,8 @@
 
 **Your music, refracted.**<br>
 A free YouTube Music app for Android phones and TVs.<br>
-Lyrics that light up word by word, mixes made on your phone, and no ads or tracking.
+Lyrics that light up word by word, mixes made on your phone, and no ads or tracking.<br>
+<sub>Initial release: v1.0.0</sub>
 
 [![Latest release](https://img.shields.io/github/v/release/Yigder/Meliqo?label=download&color=7c4dff)](../../releases/latest)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)
@@ -15,9 +16,8 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 
 ### [⬇ Download Meliqo.apk](../../releases/latest/download/Meliqo.apk)
 
-[What's new](../../releases/latest) · [All changes](CHANGELOG.md) · [Watch the film](../../releases/download/v1.8.6/Meliqo-1.8.6-film.mp4)
+[What's new](../../releases/latest) · [All changes](CHANGELOG.md)
 
-<a href="../../releases/download/v1.8.6/Meliqo-1.8.6-film.mp4"><img src="docs/screenshots/canvas-loop.webp" width="720" alt="Meliqo 1.8.6, Meliqo Canvas: a music video's loop fills the player and the controls fade away. Click to watch the one-minute film."></a>
 
 <img src="docs/screenshots/home.jpg" width="24%" alt="Home with the Replay card, shortcuts and Made for you">
 <img src="docs/screenshots/player.jpg" width="24%" alt="Now playing, colored by the album art">
@@ -49,18 +49,15 @@ The optional lock screen player needs a permission called "Display over other ap
 
 Meliqo walks you through this on the setting's page. It uses the permission only to bring its player up on your lock screen, and never draws over other apps.
 
-## New in 1.8.7
+## Initial release (1.0.0)
 
-It just plays: this release is about the song you picked playing, and playing on.
+This is the first official release of **Meliqo** (formerly an internal Prism build), rebranded and versioned as a fresh start.
 
-- **No more skips from a network hiccup:** Meliqo tries again from the same place, and waits when the phone is offline.
-- **"This song can't be played" on one Wi-Fi network:** Meliqo tries another way and remembers what worked there.
-- **Is playback working?** A check in Settings → Backup & about that says, in plain words, what works on your phone and network.
-- **The right lyrics:** another song's lyrics are refused, and missing lyrics come back sooner.
-- **Keep lyrics showing:** the line being sung stays over a full-screen Canvas.
-- **Lighter:** the open player asks less of the phone's processor.
+- **New identity:** App name is now Meliqo, with package `com.qorvode.meliqo`.
+- **Fresh versioning:** Starting at version 1.0.0 (version code 1).
+- **Core experience included:** Playback, lyrics, downloads, library management, widgets, TV support, and personalization features are available from day one.
 
-Everything is worked out on your phone. See every change in the [changelog](CHANGELOG.md).
+See every change in the [changelog](CHANGELOG.md).
 
 ## What Meliqo does
 

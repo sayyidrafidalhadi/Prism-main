@@ -1,6 +1,17 @@
 # Changelog
 
-What changed in each release. Older releases are described on the [Releases page](https://github.com/Yigder/Meliqo/releases).
+What changed in each release.
+
+## 1.0.0 — Initial release
+
+- Initial public release of **Meliqo**.
+- Rebranded from Prism to Meliqo (`com.qorvode.meliqo`).
+- Fresh versioning starts at `1.0.0` (version code `1`).
+- Includes the existing music experience: playback, lyrics, downloads, library, widgets, TV, and personalization.
+
+## Previous history (pre-Meliqo)
+
+The entries below are preserved from the project's prior Prism-era development history.
 
 ## 1.8.9
 
